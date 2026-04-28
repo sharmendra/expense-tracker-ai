@@ -4,12 +4,12 @@ import { formatDate } from './utils';
 export function exportToCSV(expenses: Expense[]): void {
   if (expenses.length === 0) return;
 
-  const headers = ['Date', 'Category', 'Description', 'Amount'];
+  const headers = ['Date', 'Category', 'Amount', 'Description'];
   const rows = expenses.map((e) => [
     formatDate(e.date),
     e.category,
-    `"${e.description.replace(/"/g, '""')}"`,
     e.amount.toFixed(2),
+    `"${e.description.replace(/"/g, '""')}"`,
   ]);
 
   const csv = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
